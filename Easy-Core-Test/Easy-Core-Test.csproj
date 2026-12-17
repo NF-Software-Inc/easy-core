@@ -24,7 +24,7 @@
 	</ItemGroup>
 
 	<ItemGroup Condition="'$(Configuration)' == 'Debug'">
-		<PackageReference Include="xunit.runner.visualstudio" Version="4.0.*" />
+		<PackageReference Include="xunit.runner.visualstudio" Version="4.0.*" PrivateAssets="All" />
 	</ItemGroup>
 
 	<ItemGroup>
