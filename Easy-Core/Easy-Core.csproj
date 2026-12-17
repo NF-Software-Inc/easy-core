@@ -1,16 +1,16 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
-		<TargetFrameworks>net8.0;net9.0;net10.0</TargetFrameworks>
+		<TargetFrameworks>net10.0;net11.0</TargetFrameworks>
 		<Nullable>enable</Nullable>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<RootNamespace>$(MSBuildProjectName.Replace("-", "_"))</RootNamespace>
 		<Authors>NF Software Inc.</Authors>
 		<Company>NF Software Inc.</Company>
 		<Copyright>Copyright 2024 $(Company)</Copyright>
-		<Version>10.0.3</Version>
-		<AssemblyVersion>10.0.3.0</AssemblyVersion>
-		<FileVersion>10.0.3.0</FileVersion>
+		<Version>11.0.0</Version>
+		<AssemblyVersion>11.0.0.0</AssemblyVersion>
+		<FileVersion>11.0.0.0</FileVersion>
 		<PackageId>Easy.Base</PackageId>
 		<PackageTags>library extensions converters tools</PackageTags>
 		<RepositoryUrl>https://github.com/NF-Software-Inc/easy-core</RepositoryUrl>
@@ -19,6 +19,8 @@
 			Contains basic functions and classes to simplify application development of modern applications.
 		</Description>
 		<PackageReleaseNotes>
+			11.0.0 Drop support for .NET 8.0, .NET 9.0, and add support for .NET 11.0
+
 			10.0.3 Add new extension methods
 			10.0.1 Update GetValueAttribute to prevent exception
 			10.0.0 Add support for .NET 10.0
@@ -65,10 +67,6 @@
 		<PublishRepositoryUrl>true</PublishRepositoryUrl>
 		<CopyDebugSymbolFilesFromPackages>true</CopyDebugSymbolFilesFromPackages>
 	</PropertyGroup>
-
-	<ItemGroup Condition="'$(Configuration)' == 'Release'">
-		<PackageReference Include="Microsoft.SourceLink.GitHub" Version="8.0.*" PrivateAssets="All" />
-	</ItemGroup>
 
 	<ItemGroup>
 		<None Include="icon.png">
