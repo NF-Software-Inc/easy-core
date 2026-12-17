@@ -44,4 +44,5 @@ jobs:
     - name: Install dependencies
       run: dotnet restore ./Easy-Core-Test/Easy-Core-Test.csproj
     - name: Test
-      run: dotnet test --configuration Release ./Easy-Core-Test/Easy-Core-Test.csproj
+      run: dotnet test --configuration Release
+      working-directory: ./Easy-Core-Test
