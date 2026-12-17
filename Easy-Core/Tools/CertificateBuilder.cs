@@ -31,7 +31,9 @@ public static class CertificateBuilder
 		if (File.Exists(path) == false)
 			return false;
 
-		using var certificate = X509CertificateLoader.LoadCertificateFromFile(path);
+		using var certificate = X509Certificate2.GetCertContentType(path) == X509ContentType.Pkcs12 ?
+			X509CertificateLoader.LoadPkcs12FromFile(path, null) :
+			X509CertificateLoader.LoadCertificateFromFile(path);
 
 		var date = DateTime.UtcNow.AddDays(days);
 		return certificate.NotAfter.ToUniversalTime() > date;
