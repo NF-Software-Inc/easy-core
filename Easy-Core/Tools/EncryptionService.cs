@@ -136,30 +136,22 @@ public static class EncryptionService
 		var payload = new byte[settings.SaltByteSize * 2];
 		var payloadIndex = 0;
 
+		byte[] salt;
 		byte[] cryptKey;
 		byte[] authKey;
 
 		// Use a random salt to generate the crypt key
-		using (var generator = new Rfc2898DeriveBytes(password, settings.SaltByteSize, settings.KeyGenerationIterations, HashAlgorithmName.SHA1))
-		{
-			var salt = generator.Salt;
+		salt = RandomNumberGenerator.GetBytes(settings.SaltByteSize);
+		cryptKey = Rfc2898DeriveBytes.Pbkdf2(password, salt, settings.KeyGenerationIterations, HashAlgorithmName.SHA1, settings.AesKeyByteSize);
 
-			cryptKey = generator.GetBytes(settings.AesKeyByteSize);
-
-			Array.Copy(salt, 0, payload, 0, salt.Length);
-
-			payloadIndex += salt.Length;
-		}
+		Array.Copy(salt, 0, payload, 0, salt.Length);
+		payloadIndex += salt.Length;
 
 		// Use a random salt to generate the auth key
-		using (var generator = new Rfc2898DeriveBytes(password, settings.SaltByteSize, settings.KeyGenerationIterations, HashAlgorithmName.SHA1))
-		{
-			var salt = generator.Salt;
+		salt = RandomNumberGenerator.GetBytes(settings.SaltByteSize);
+		authKey = Rfc2898DeriveBytes.Pbkdf2(password, salt, settings.KeyGenerationIterations, HashAlgorithmName.SHA1, settings.AesKeyByteSize);
 
-			authKey = generator.GetBytes(settings.AesKeyByteSize);
-
-			Array.Copy(salt, 0, payload, payloadIndex, salt.Length);
-		}
+		Array.Copy(salt, 0, payload, payloadIndex, salt.Length);
 
 		return EncryptSymmetric(message, cryptKey, authKey, payload, settings);
 	}
@@ -210,7 +202,7 @@ public static class EncryptionService
 			throw new ArgumentNullException(nameof(message), "Must provide text to encrypt.");
 
 		// Prepare method variables
-		unencryptedData ??= Array.Empty<byte>();
+		unencryptedData ??= [];
 
 		byte[] cipherText;
 		byte[] iv;
@@ -309,17 +301,9 @@ public static class EncryptionService
 		Array.Copy(message, 0, cryptSalt, 0, cryptSalt.Length);
 		Array.Copy(message, cryptSalt.Length, authSalt, 0, authSalt.Length);
 
-		// Generate the crypt key
-		using (var generator = new Rfc2898DeriveBytes(password, cryptSalt, settings.KeyGenerationIterations, HashAlgorithmName.SHA1))
-		{
-			cryptKey = generator.GetBytes(settings.AesKeyByteSize);
-		}
-
-		// Generate the auth key
-		using (var generator = new Rfc2898DeriveBytes(password, authSalt, settings.KeyGenerationIterations, HashAlgorithmName.SHA1))
-		{
-			authKey = generator.GetBytes(settings.AesKeyByteSize);
-		}
+		// Generate the crypt key and auth key
+		cryptKey = Rfc2898DeriveBytes.Pbkdf2(password, cryptSalt, settings.KeyGenerationIterations, HashAlgorithmName.SHA1, settings.AesKeyByteSize);
+		authKey = Rfc2898DeriveBytes.Pbkdf2(password, authSalt, settings.KeyGenerationIterations, HashAlgorithmName.SHA1, settings.AesKeyByteSize);
 
 		return DecryptSymmetric(message, cryptKey, authKey, settings.SaltByteSize * 2, settings);
 	}

@@ -31,13 +31,10 @@ public static class CertificateBuilder
 		if (File.Exists(path) == false)
 			return false;
 
-		var certificate = X509Certificate.CreateFromCertFile(path);
+		using var certificate = X509CertificateLoader.LoadCertificateFromFile(path);
 
-		if (certificate == null)
-			return false;
-
-		var date = days == 0 ? DateTime.Now : DateTime.Now.AddDays(days);
-		return DateTime.TryParse(certificate.GetExpirationDateString(), out var expiry) && expiry > date;
+		var date = DateTime.UtcNow.AddDays(days);
+		return certificate.NotAfter.ToUniversalTime() > date;
 	}
 
 	/// <summary>
