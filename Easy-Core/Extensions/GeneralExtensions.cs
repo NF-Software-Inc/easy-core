@@ -68,8 +68,7 @@ public static class GeneralExtensions
     /// <param name="_">An instance of the anonymous type to use as a template.</param>
     /// <param name="options">Optional JSON serializer options.</param>
     /// <returns>The deserialized anonymous object.</returns>
-    public static T? DeserializeAnonymousType<T>(this string json, T _, JsonSerializerOptions? options = null)
-		=> JsonSerializer.Deserialize<T>(json, options);
+    public static T? DeserializeAnonymousType<T>(this string json, T _, JsonSerializerOptions? options = null) => JsonSerializer.Deserialize<T>(json, options);
 
     /// <summary>
     /// Creates a lambda expression for the provided property.

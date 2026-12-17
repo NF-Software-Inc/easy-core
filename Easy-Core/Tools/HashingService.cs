@@ -9,7 +9,7 @@ namespace easy_core;
 public static class HashingService
 {
 	// Hashing and Key Derivation settings
-	private const int MinimumIterations = 10_000;
+	private const int MinimumIterations = 100_000;
 	private const int HashSize = 160;
 	private const int SaltSize = 128;
 
@@ -71,9 +71,7 @@ public static class HashingService
 		service.GetBytes(salt);
 
 		// Generate hash and copy to output array
-		using var pbkdf2 = new Rfc2898DeriveBytes(message, salt, derivationIterations, hashAlgorithmName);
-
-		var hash = pbkdf2.GetBytes(HashByteSize);
+		var hash = Rfc2898DeriveBytes.Pbkdf2(message, salt, derivationIterations, hashAlgorithmName, HashByteSize);
 		var hashBytes = new byte[SaltByteSize + HashByteSize];
 
 		Array.Copy(salt, 0, hashBytes, 0, SaltByteSize);
@@ -127,14 +125,8 @@ public static class HashingService
 		Array.Copy(hash, 0, salt, 0, SaltByteSize);
 
 		// Create check hash and compare to provided
-		using var pbkdf2 = new Rfc2898DeriveBytes(message, salt, derivationIterations, hashAlgorithmName);
+		var checkHash = Rfc2898DeriveBytes.Pbkdf2(message, salt, derivationIterations, hashAlgorithmName, HashByteSize);
 
-		var checkHash = pbkdf2.GetBytes(HashByteSize);
-
-		for (var i = 0; i < HashByteSize; i++)
-			if (hash[i + SaltByteSize] != checkHash[i])
-				return false;
-
-		return true;
+		return CryptographicOperations.FixedTimeEquals(hash.AsSpan(SaltByteSize, HashByteSize), checkHash);
 	}
 }

@@ -447,4 +447,19 @@ public static class DateAndTimeExtensions
 	{
 		return TimeOnly.FromTimeSpan(time);
 	}
+
+	extension(DateOnly)
+	{
+		/// <inheritdoc cref="DateTime.Today"/>
+		public static DateOnly Today => DateOnly.FromDateTime(DateTime.Today);
+	}
+
+	extension(TimeOnly)
+	{
+		/// <inheritdoc cref="DateTime.Now"/>
+		public static TimeOnly Now => TimeOnly.FromDateTime(DateTime.Now);
+
+		/// <inheritdoc cref="DateTime.UtcNow"/>
+		public static TimeOnly UtcNow => TimeOnly.FromDateTime(DateTime.UtcNow);
+	}
 }

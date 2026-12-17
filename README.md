@@ -22,11 +22,11 @@
 
 Easy Core is a .NET utility library that provides reusable components for common application development tasks. It includes extension methods, security services, validation attributes, converters, and utility helpers to simplify and accelerate modern .NET application development.
 
-## Versioning Notice
+## Versioning
 
 As of version 10.0.0, Easy Core uses a versioning scheme aligned with the .NET major version it targets:
 
-- **Easy Core 10.x.x** includes a **.NET 10.x** target (and multi-targets **.NET 8/9** for compatibility)
+- **Easy Core 11.x.x** includes a **.NET 11.x** target (and multi-targets **.NET 10** for compatibility)
 
 - Major version = .NET major version
 - Minor and patch versions for library-specific updates
@@ -45,7 +45,7 @@ Or manually add to your `.csproj` file:
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="Easy.Base" Version="10.0.*" />
+  <PackageReference Include="Easy.Base" Version="11.0.*" />
 </ItemGroup>
 ```
 
@@ -141,8 +141,8 @@ Type conversion utilities for common scenarios.
 
 ### Prerequisites
 
-- .NET 8.0 SDK or later
-- Visual Studio 2022 or Visual Studio Code (with C# extension)
+- .NET 10.0 SDK or later
+- Visual Studio 2026 or Visual Studio Code (with C# extension)
 
 ### Building the Library
 
@@ -176,9 +176,8 @@ Easy-Core/
 
 ## Supported Frameworks
 
-- .NET 8.0
-- .NET 9.0
 - .NET 10.0
+- .NET 11.0
 
 ## Contributing
 

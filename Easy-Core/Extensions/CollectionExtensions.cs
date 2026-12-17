@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel;
 using System.Data;
+using System.Diagnostics.CodeAnalysis;
 
 namespace easy_core;
 
@@ -31,7 +32,7 @@ public static class CollectionExtensions
 	/// </summary>
 	/// <typeparam name="TArray">The type of the array to check.</typeparam>
 	/// <param name="value">The value to check.</param>
-	public static bool IsNullOrEmpty<TArray>(this TArray[]? value)
+	public static bool IsNullOrEmpty<TArray>([NotNullWhen(false)] this TArray[]? value)
 	{
 		return value == null || value.Length == 0;
 	}
@@ -41,7 +42,7 @@ public static class CollectionExtensions
 	/// </summary>
 	/// <typeparam name="TItem">The type of the item in the enumerable.</typeparam>
 	/// <param name="value">The value to check.</param>
-	public static bool IsNullOrEmpty<TItem>(this IEnumerable<TItem>? value)
+	public static bool IsNullOrEmpty<TItem>([NotNullWhen(false)] this IEnumerable<TItem>? value)
 	{
 		return value == null || value.Any() == false;
 	}

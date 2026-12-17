@@ -1,16 +1,16 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
-		<TargetFrameworks>net8.0;net9.0;net10.0</TargetFrameworks>
+		<TargetFrameworks>net10.0;net11.0</TargetFrameworks>
 		<Nullable>enable</Nullable>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<RootNamespace>$(MSBuildProjectName.Replace("-", "_"))</RootNamespace>
 		<Authors>NF Software Inc.</Authors>
 		<Company>NF Software Inc.</Company>
 		<Copyright>Copyright 2026 $(Company)</Copyright>
-		<Version>10.0.3</Version>
-		<AssemblyVersion>10.0.3.0</AssemblyVersion>
-		<FileVersion>10.0.3.0</FileVersion>
+		<Version>11.0.0</Version>
+		<AssemblyVersion>11.0.0.0</AssemblyVersion>
+		<FileVersion>11.0.0.0</FileVersion>
 		<IsTestProject>true</IsTestProject>
 	</PropertyGroup>
 
@@ -19,12 +19,12 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.7.*" />
-		<PackageReference Include="xunit.v3" Version="3.2.*" />
+		<PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.*" />
+		<PackageReference Include="xunit.v3" Version="4.0.*" />
 	</ItemGroup>
 
 	<ItemGroup Condition="'$(Configuration)' == 'Debug'">
-		<PackageReference Include="xunit.runner.visualstudio" Version="3.1.*" />
+		<PackageReference Include="xunit.runner.visualstudio" Version="4.0.*" PrivateAssets="All" />
 	</ItemGroup>
 
 	<ItemGroup>
