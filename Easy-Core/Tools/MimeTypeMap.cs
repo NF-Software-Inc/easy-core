@@ -10,7 +10,7 @@ public static class MimeTypeMap
 {
 	private const string DefaultMimeType = "application/octet-stream";
 
-	private static readonly Dictionary<string, string> mappings = new(StringComparer.OrdinalIgnoreCase)
+	private static readonly Dictionary<string, string> Mappings = new(StringComparer.OrdinalIgnoreCase)
 	{
 		{".323", "text/h323"},
 		{".3g2", "video/3gpp2"},
@@ -670,7 +670,27 @@ public static class MimeTypeMap
 		if (fileName.StartsWith('.') == false)
 			fileName = $".{fileName.Split('.').Last()}";
 
-		return mappings.TryGetValue(fileName, out mimeType);
+		return Mappings.TryGetValue(fileName, out mimeType);
+	}
+
+	/// <summary>
+	/// Adds a custom MIME type to the collection. If the extension already exists, it will not be overwritten.
+	/// </summary>
+	/// <param name="extension">The file extension to add.</param>
+	/// <param name="mimeType">The MIME type to associate with the extension.</param>
+	/// <exception cref="ArgumentNullException"></exception>
+	public static bool AddCustomType(string extension, string mimeType)
+	{
+		if (extension.Length < 2 || extension.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0)
+			throw new ArgumentNullException(nameof(extension));
+
+		if (string.IsNullOrWhiteSpace(mimeType))
+			throw new ArgumentNullException(nameof(mimeType));
+
+		if (extension.StartsWith('.') == false)
+			extension = $".{extension.Split('.').Last()}";
+
+		return Mappings.TryAdd(extension, mimeType);
 	}
 
 	/// <summary>
@@ -689,6 +709,6 @@ public static class MimeTypeMap
 	/// <param name="mimeType">The type to match.</param>
 	public static IEnumerable<string> GetFileTypes(string mimeType)
 	{
-		return mappings.Where(x => x.Value == mimeType).Select(x => x.Key);
+		return Mappings.Where(x => x.Value == mimeType).Select(x => x.Key);
 	}
 }
