@@ -678,11 +678,12 @@ public static class MimeTypeMap
 	/// </summary>
 	/// <param name="extension">The file extension to add.</param>
 	/// <param name="mimeType">The MIME type to associate with the extension.</param>
+	/// <exception cref="ArgumentException"></exception>
 	/// <exception cref="ArgumentNullException"></exception>
 	public static bool AddCustomType(string extension, string mimeType)
 	{
 		if (extension.Length < 2 || extension.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0)
-			throw new ArgumentNullException(nameof(extension));
+			throw new ArgumentException($"The provided extension '{extension}' is invalid.", nameof(extension));
 
 		if (string.IsNullOrWhiteSpace(mimeType))
 			throw new ArgumentNullException(nameof(mimeType));
